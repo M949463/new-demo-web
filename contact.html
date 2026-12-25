@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+<style>
+     *{
+        margin: 0;
+        padding: 0;
+    }
+    .light{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        background-image: url(Light\ Blue\ Tech\ Wave\ Background.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+    }
+    .light .navebar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-left: 300px;
+    }
+    .light nav{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        list-style: none;
+        gap: 1rem;
+        font-weight: 700;
+    }
+    .light .themeswicher{
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(255, 255, 255);
+        padding: 7px 40px;
+        margin-left: 200px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .light a.active {
+    color: rgb(10, 61, 98);
+}
+
+.light a:hover {
+    color: #00bfff;
+}
+.light a{
+        color: black;
+}
+.light h1{
+    font-family:'Poppins';
+    font-size: 60px;
+    font-weight: 700;
+    margin-top: 40px;
+    text-align: left;
+    margin-left: 150px;
+    align-self: self-start;
+}
+.light .container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+.light .left{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+}
+.light form{
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+gap: 10px;
+}
+.light input{
+    padding: 15px 80px;
+    text-align: left;
+    padding-left: 15px;
+    width: 350px;
+    border-radius: 5px;
+    border: solid rgba(3, 40, 252, 0.541);
+    box-shadow:  0px 0px 20px gray;
+
+}
+.light .subbutton{
+    align-self: self-start;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding: 7px 50px;
+    border: 5px;
+    background-color: black;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.light .right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+}
+.light iframe{
+     width: 540px;
+  height: 280px; 
+  border: 2px solid rgb(56, 189, 248);
+  border-radius: 10px;
+  margin-top: -40px;
+  box-shadow: 0px 0px 20px gray;
+}
+.light .icons{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+}
+.light .icons i{
+    font-size: 35px;
+    align-self: self-start;
+    margin-top: 20px;
+
+}
+.light span{
+    color: red;
+    font-weight: 600;
+}
+  .Dark{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        background-image: url(Neon\ Blue\ Network\ Coding\ Background.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+    }
+    .Dark .navebar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-left: 300px;
+    }
+    .Dark nav{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        list-style: none;
+        gap: 1rem;
+        font-weight: 700;
+        color: antiquewhite;
+    }
+    .Dark .themeswicher{
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(0, 191, 255);
+        padding: 7px 40px;
+        margin-left: 200px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .Dark a.active {
+    color: rgb(56, 189, 248);
+}
+
+.Dark a:hover {
+    color: #00bfff;
+}
+.Dark a{
+        color: rgb(255, 255, 255);
+}
+.Dark h1{
+    font-family:'Poppins';
+    font-size: 60px;
+    font-weight: 700;
+    margin-top: 40px;
+    text-align: left;
+    margin-left: 150px;
+    align-self: self-start;
+    color: antiquewhite;
+}
+.Dark .container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+.Dark .left{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+}
+.Dark form{
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+gap: 10px;
+}
+.Dark input{
+    padding: 15px 80px;
+    text-align: left;
+    padding-left: 15px;
+    width: 350px ;
+    border-radius: 5px;
+    border: solid rgba(3, 40, 252, 0.863);
+    box-shadow:  0px 0px 20px rgb(255, 255, 255);
+
+}
+.Dark .subbutton{
+    align-self: self-start;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding: 7px 50px;
+    border: 5px;
+    background-color: rgb(0, 191, 255);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.Dark .right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+}
+.Dark iframe{
+     width: 540px;
+  height: 280px; 
+  border: 2px solid rgb(56, 189, 248);
+  border-radius: 10px;
+  margin-top: -40px;
+  box-shadow: 0px 0px 20px rgb(255, 255, 255);
+}
+.Dark .icons{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+}
+.Dark .icons i{
+    font-size: 35px;
+    align-self: self-start;
+    margin-top: 20px;
+
+}
+.Dark span{
+    color: red;
+    font-weight: 600;
+}
+.light .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .light .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .light .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .light .copyright{
+        margin-top: 20px;
+    }
+       .Dark .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .Dark .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .Dark .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+    }
+</style>
+<body class="light">
+    <div class="navebar">
+    <nav>
+        <a href="Home.html">HOME</a>
+        <a href="Project.html" >PROJECT</a>
+        <a href="contact.html" class="active">CONTACT</a>
+        <button class="themeswicher" onclick="toggle()"><span id="themeicone">☀️</span></button>
+    </nav>
+    </div> 
+    <h1>Get In Touch</h1>
+    <div class="container">
+      <div class="left">
+       <form>
+        <input type="text" placeholder="Full Name" id="username" required>
+        <span id="usernameError"></span>
+        <input type="email" placeholder="Email Address" id="email" required >
+        <span id="emailError"></span>
+        <input type="text" placeholder="Subject" id="subject" required>
+        <input type="text" placeholder="Massage" id="Massage" required>
+        <button class="subbutton">Send Massage</button>
+       </form>
+      </div>
+      <div class="right">
+        <div>       
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3616.534051430738!2d67.06065027098934!3d24.981962891454895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb340e584b891c3%3A0x29b2cbc198ba2dbd!2sAptech%20Computer%20Education%20North%20Karachi%20Center!5e0!3m2!1sen!2s!4v1795373603116!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+      <div class="icons">
+       <a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+ </div>
+      </div>
+    </div>
+     <footer class="footer">
+        <div class="footer-info">
+            <p><strong>Address:</strong> Plot No. A-563, Main Shahrah-e-Usman, Sector 11-A, North Karachi, Karachi</p>
+            <p>
+                <strong>Phone:</strong> <a href="tel:03001234566">0300-1234566</a> | 
+                <strong>Email:</strong> <a href="mailto:areebmuhammad705@gmail.com">areebmuhammad705@gmail.com</a>
+            </p>
+        </div>
+        <!-- <p class="copyright">&copy; 2026 Muhammad Areeb. All Rights Reserved.</p> -->
+    </footer>
+    <script>
+        function toggle(){
+            document.body.classList.toggle("light");
+            document.body.classList.toggle("Dark");
+        
+        const icon = document.getElementById("themeicone");
+         if (document.body.classList.contains("Dark")){
+         icon.textContent = "🌙";
+        } else{
+       icon.textContent = "☀️";
+        }
+    }
+
+
+    let username = document.getElementById("username");
+    let email = document.getElementById("email");
+
+    function isValidEmail(email){
+        let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email);
+    }
+
+    username.addEventListener("keyup", function(){
+        usernameError.innerText = username.value.length <3 ? "User Name Must Be Longer Than 3 Letters" : "";
+    });
+    email.addEventListener("keyup", function(){
+   emailError.innerText = isValidEmail(email.value) ? "" : "Email Must Be ABC@gmail.com"
+    });
+    </script>
+</body>
+</html>

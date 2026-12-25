@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    .light{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        background-image: url(Light\ Blue\ Tech\ Wave\ Background.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+    }
+    .light .navebar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-left: 300px;
+    }
+    .light nav{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        list-style: none;
+        gap: 1rem;
+        font-weight: 700;
+    }
+    .light .themeswicher{
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(255, 255, 255);
+        padding: 7px 40px;
+        margin-left: 200px;
+        cursor: pointer;
+        text-decoration: none;
+        font-style: none;
+    }
+    .light a.active {
+    color: rgb(10, 61, 98);
+}
+
+.light a:hover {
+    color: #00bfff;
+}
+    .light .container{
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    .light .left{
+        width: 50vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+    }
+    .light video {
+    width: 80%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+    .light a{
+        color: black;
+    }    
+    .light .right{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 50vw;
+    }
+    .light h1{
+        font-size: 49px;
+        font-weight: 700;
+    }
+    .light .rightbutton{
+        background-color: rgb(16, 218, 247);
+        border-radius: 20px;
+        border: none;
+        border-color: gray;
+        padding: 7px 50px;
+        margin-top: 15px;
+    }
+    .light h3{
+        padding: 30px;
+        text-align: center;
+    }
+    .Dark{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        background-image: url(Neon\ Blue\ Network\ Coding\ Background.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+    }
+    .Dark .navebar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-left: 300px;
+        color: aliceblue;
+    }
+    .Dark nav{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        list-style: none;
+        gap: 1rem;
+        font-weight: 700;
+    }
+    .Dark .themeswicher{
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(0, 191, 255);
+        padding: 7px 40px;
+        margin-left: 200px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .Dark a.active {
+    color: rgb(56, 189, 248);
+}
+.Dark a{
+        color: white;
+}
+.Dark a:hover {
+    color: #00bfff;
+}
+    .Dark .container{
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    .Dark .left{
+        width: 50vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+    }
+    .Dark video {
+    width: 80%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+        
+    .Dark .right{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 50vw;
+    }
+    .Dark h1{
+        font-size: 49px;
+        font-weight: 700;
+        color: aliceblue;
+        text-shadow: 0px 0px 20px gray;
+    }
+    .Dark .rightbutton{
+        background-color: rgb(16, 218, 247);
+        border-radius: 20px;
+        border: none;
+        border-color: gray;
+        padding: 7px 50px;
+        margin-top: 15px;
+    }
+    .Dark h3{
+        padding: 30px;
+        text-align: center;
+        color: aliceblue;
+        text-shadow: 0px 0px 20px gray;
+    }
+    .light .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .light .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .light .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .light .copyright{
+        margin-top: 20px;
+    }
+       .Dark .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .Dark .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .Dark .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+    }
+    .Dark .copyright{
+        margin-top: 20px;
+        color: white;
+    }
+</style>
+<body class="light">
+   <div class="navebar">
+    <nav>
+        <a href="Home.html" class="active">HOME</a>
+        <a href="Project.html">PROJECT</a>
+        <a href="contact.html">CONTACT</a>
+        <button class="themeswicher" onclick="toggle()"><span id="themeicone">☀️</span></button>
+    </nav>
+    </div> 
+    <div class="container">
+        <div class="left">
+          <video autoplay muted loop playsinline><source src="Web_developer_introducing_brand_bfe469f2_720p.mp4"></video>
+        </div>
+        <div class="right">
+          <h1>Hi,I'm MUHAMMAD AREEB</h1>
+          <button class="rightbutton">Web Developer | Social Media Marketer | SEO Expert</button>
+          <h3>Crafting responsive websites, data-driven SEO, and impactful social media campaigns to grow your brand online.</h3>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-info">
+            <p><strong>Address:</strong> Plot No. A-563, Main Shahrah-e-Usman, Sector 11-A, North Karachi, Karachi</p>
+            <p>
+                <strong>Phone:</strong> <a href="tel:03001234566">0300-1234566</a> | 
+                <strong>Email:</strong> <a href="mailto:areebmuhammad705@gmail.com">areebmuhammad705@gmail.com</a>
+            </p>
+        </div>
+        <!-- <p class="copyright">&copy; 2026 Muhammad Areeb. All Rights Reserved.</p> -->
+    </footer>
+    <script>
+        function toggle(){
+            document.body.classList.toggle("light");
+            document.body.classList.toggle("Dark");
+        
+      const icon = document.getElementById("themeicone");
+      if (document.body.classList.contains("Dark")){
+        icon.textContent = "🌙";
+      } else {
+       icon.textContent = "☀️";
+      }
+      }
+    </script>
+</body>
+</html>

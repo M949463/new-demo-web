@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body.light {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            background-color: #eaf6fc;
+            background-image: url("Light Blue Tech Wave Background.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #0f172a;
+        }
+
+        .light .navebar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            margin-left: 300px;
+        }
+
+        .light nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            list-style: none;
+            gap: 1rem;
+            font-weight: 700;
+        }
+
+        .light .themeswicher {
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 7px 40px;
+            margin-left: 200px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .light a {
+            color: black;
+            text-decoration: none;
+        }
+
+        .light a.active {
+            color: rgb(10, 61, 98);
+        }
+
+        .light a:hover {
+            color: #00bfff;
+        }
+
+        body.dark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            background-image: url(Neon\ Blue\ Network\ Coding\ Background.png);
+            color: #f3f4f6;
+            transition: all 0.3s ease;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .dark .navebar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            margin-left: 300px;
+        }
+
+        .dark nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            list-style: none;
+            gap: 1rem;
+            font-weight: 700;
+        }
+
+        .dark .themeswicher {
+            display: flex;
+            flex-direction: column;
+            background-color: #212432;
+            border: 1px solid #373b4d;
+            border-radius: 6px;
+            padding: 7px 40px;
+            margin-left: 200px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .dark a {
+            color: #e5e7eb;
+            text-decoration: none;
+        }
+
+        .dark a.active {
+            color: #7cc4e8;
+        }
+
+        .dark a:hover {
+            color: #7cc4e8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 920px;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .btn-add {
+            background-color: #7cc4e8;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-add:hover {
+            background-color: #5bb2de;
+        }
+
+        /* Form Styling */
+        .form-container {
+            display: none;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        body.light .form-container {
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark .form-container {
+            background-color: #212432;
+            border: 1px solid #373b4d;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        body.light .form-group label {
+            color: #334155;
+        }
+
+        body.dark .form-group label {
+            color: #9ca3af;
+            background-image: url(Neon\ Blue\ Network\ Coding\ Background.png);
+        }
+
+        .form-group input {
+            padding: 9px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        body.light .form-group input {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+        }
+
+        body.dark .form-group input {
+            background-color: #161822;
+            border: 1px solid #373b4d;
+            color: #ffffff;
+        }
+
+        .form-group input:focus {
+            border-color: #7cc4e8;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            background-color: #7cc4e8;
+            color: #0f172a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        body.light .btn-cancel {
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        body.dark .btn-cancel {
+            color: #9ca3af;
+            border: 1px solid #373b4d;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        body.light .table-wrapper {
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark .table-wrapper {
+            border: 1px solid #373b4d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 14px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 13px 16px;
+            font-size: 14px;
+        }
+
+        th:last-child,
+        td:last-child {
+            text-align: center;
+            width: 90px;
+        }
+
+        /* Light Mode Table Colors */
+        body.light thead tr {
+            background-color: rgb(10, 61, 98);
+            color: #ffffff;
+        }
+
+        body.light tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        body.light tbody tr:nth-child(odd) {
+            background-color: rgba(255, 255, 255, 0.92);
+        }
+
+        body.light tbody tr:nth-child(even) {
+            background-color: rgba(241, 245, 249, 0.92);
+        }
+
+        /* Dark Mode Table Colors */
+        body.dark thead tr {
+            background-color: #1b1e2b;
+            border-bottom: 1px solid #373b4d;
+            color: #f3f4f6;
+        }
+
+        body.dark tbody tr {
+            border-bottom: 1px solid #2e3244;
+            color: #d1d5db;
+        }
+
+        body.dark tbody tr:nth-child(odd) {
+            background-color: #343746;
+        }
+
+        body.dark tbody tr:nth-child(even) {
+            background-color: #212432;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        /* Delete Button */
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            color: #ef4444;
+        }
+        .light .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .light .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .light .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .light .copyright{
+        margin-top: 20px;
+    }
+       .dark .footer{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 30vh;
+        margin-top: 20px;
+    }
+    .dark .footer-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .dark .footer-info p{
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+    }
+    </style>
+</head>
+<body class="light">
+
+    <!-- Navigation Bar -->
+    <div class="navebar">
+        <nav>
+            <a href="Home.html">HOME</a>
+            <a href="Project.html" class="active">PROJECT</a>
+            <a href="contact.html">CONTACT</a>
+            <button class="themeswicher" onclick="toggle()"><span id="themeicone">☀️</span></button>
+        </nav>
+    </div>
+
+    <!-- Main Projects Content -->
+    <div class="container">
+        <div class="header">
+            <h1>My Projects</h1>
+            <button class="btn-add" id="openFormBtn">+ Add New Project</button>
+        </div>
+
+        <!-- Inline Form (Hidden until Add button is clicked) -->
+        <div class="form-container" id="projectFormContainer">
+            <form id="projectForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="projectName">Project Name</label>
+                        <input type="text" id="projectName" placeholder="e.g., Portfolio Site" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDesc">Description</label>
+                        <input type="text" id="projectDesc" placeholder="e.g., My personal website" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectTech">Technologies Used</label>
+                        <input type="text" id="projectTech" placeholder="e.g., HTML, CSS, JS" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectYear">Year</label>
+                        <input type="number" id="projectYear" placeholder="e.g., 2026" min="1990" max="2099" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelFormBtn">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Project</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Projects Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Description</th>
+                        <th>Technologies Used</th>
+                        <th>Year</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="projectTableBody">
+                    <tr>
+                        <td>Portfolio Site</td>
+                        <td>My personal website</td>
+                        <td>HTML, CSS, JS</td>
+                        <td>2026</td>
+                        <td>
+                            <button class="btn-delete" onclick="deleteRow(this)" title="Delete">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                    <path d="M10 11v6"></path>
+                                    <path d="M14 11v6"></path>
+                                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>To-Do App</td>
+                        <td>Simple task manager</td>
+                        <td>HTML, CSS, JS</td>
+                        <td>2026</td>
+                        <td>
+                            <button class="btn-delete" onclick="deleteRow(this)" title="Delete">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                    <path d="M10 11v6"></path>
+                                    <path d="M14 11v6"></path>
+                                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+     <footer class="footer">
+        <div class="footer-info">
+            <p><strong>Address:</strong> Plot No. A-563, Main Shahrah-e-Usman, Sector 11-A, North Karachi, Karachi</p>
+            <p>
+                <strong>Phone:</strong> <a href="tel:03001234566">0300-1234566</a> | 
+                <strong>Email:</strong> <a href="mailto:areebmuhammad705@gmail.com">areebmuhammad705@gmail.com</a>
+            </p>
+        </div>
+        <!-- <p class="copyright">&copy; 2026 Muhammad Areeb. All Rights Reserved.</p> -->
+    </footer>
+
+    <script>
+        // Theme Switcher Function
+        function toggle() {
+            const body = document.body;
+            const icon = document.getElementById('themeicone');
+
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                icon.textContent = '🌙';
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                icon.textContent = '☀️';
+            }
+        }
+
+        // Form & Table Elements
+        const openFormBtn = document.getElementById('openFormBtn');
+        const cancelFormBtn = document.getElementById('cancelFormBtn');
+        const formContainer = document.getElementById('projectFormContainer');
+        const projectForm = document.getElementById('projectForm');
+        const tableBody = document.getElementById('projectTableBody');
+
+        // Open form directly when "+ Add New Project" is clicked
+        openFormBtn.addEventListener('click', () => {
+            formContainer.classList.add('active');
+            document.getElementById('projectName').focus();
+        });
+
+        // Cancel & hide form
+        cancelFormBtn.addEventListener('click', () => {
+            formContainer.classList.remove('active');
+            projectForm.reset();
+        });
+
+        // Add 1 new <tr> on form submission
+        projectForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('projectName').value.trim();
+            const desc = document.getElementById('projectDesc').value.trim();
+            const tech = document.getElementById('projectTech').value.trim();
+            const year = document.getElementById('projectYear').value.trim();
+
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${escapeHTML(name)}</td>
+                <td>${escapeHTML(desc)}</td>
+                <td>${escapeHTML(tech)}</td>
+                <td>${escapeHTML(year)}</td>
+                <td>
+                    <button class="btn-delete" onclick="deleteRow(this)" title="Delete">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                            <path d="M10 11v6"></path>
+                            <path d="M14 11v6"></path>
+                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                        </svg>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(newRow);
+
+            // Clear & hide form
+            projectForm.reset();
+            formContainer.classList.remove('active');
+        });
+
+        // Remove <tr> when trash icon is clicked
+        function deleteRow(button) {
+            button.closest('tr').remove();
+        }
+
+        // Escape user input
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+
+</body>
+</html>
